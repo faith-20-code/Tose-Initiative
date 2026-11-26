@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -57,7 +58,7 @@ export default function SignupPage() {
       }
 
       if (data.session) {
-        window.location.assign("/");
+        window.location.assign("/onboarding");
       } else {
         setMessage(
           "Your account has been created. Please check your email for a confirmation link before logging in."
@@ -71,25 +72,25 @@ export default function SignupPage() {
   }
 
   return (
-    <main className="min-h-screen bg-[#F8F4E9] text-[#123F34]">
+    <main className="min-h-screen bg-[#F7F8F7] text-[#0D2B45]">
       <header className="mx-auto flex max-w-7xl items-center justify-between px-6 py-6 sm:px-10">
         <Link href="/" className="flex items-center gap-3">
-          <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#123F34] text-lg font-bold text-white">
+          <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#0D2B45] text-lg font-bold text-white">
             T
           </span>
           <span>
             <span className="block text-lg font-bold tracking-tight">
-              TOSE
+              TON
             </span>
-            <span className="block text-xs tracking-wide text-[#64776B]">
-              OPPORTUNITIES NETWORK
+            <span className="block text-xs tracking-wide text-[#607786]">
+              TOSE OPPORTUNITIES NETWORK
             </span>
           </span>
         </Link>
 
         <Link
           href="/"
-          className="text-sm font-semibold text-[#123F34] hover:underline"
+          className="text-sm font-semibold text-[#0D2B45] transition hover:text-[#1E5A6E] hover:underline"
         >
           Back to home
         </Link>
@@ -97,22 +98,22 @@ export default function SignupPage() {
 
       <section className="mx-auto grid max-w-7xl items-center gap-12 px-6 pb-16 pt-6 sm:px-10 lg:grid-cols-2 lg:gap-20 lg:pb-24 lg:pt-12">
         <div className="mx-auto max-w-xl">
-          <span className="inline-flex items-center gap-2 rounded-full border border-[#DCE5D8] bg-white/70 px-4 py-2 text-sm font-medium">
-            <span className="h-2 w-2 rounded-full bg-[#D77B5B]" />
+          <span className="inline-flex items-center gap-2 rounded-full border border-[#D9E4E8] bg-white px-4 py-2 text-sm font-medium text-[#0D2B45]">
+            <span className="h-2 w-2 rounded-full bg-[#6BA7A0]" />
             Your next opportunity starts here
           </span>
 
-          <h1 className="mt-7 text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
+          <h1 className="mt-7 text-4xl font-bold leading-tight tracking-tight text-[#0D2B45] sm:text-5xl lg:text-6xl">
             Your potential deserves an opportunity.
           </h1>
 
-          <p className="mt-6 max-w-lg text-base leading-7 text-[#64776B] sm:text-lg">
+          <p className="mt-6 max-w-lg text-base leading-7 text-[#607786] sm:text-lg">
             Create your TON account and start discovering opportunities that
             help you learn, grow, and take your next step.
           </p>
 
-          <div className="mt-10 hidden rounded-3xl bg-[#123F34] p-8 text-white sm:block">
-            <div className="text-3xl font-semibold text-[#E9B747]">
+          <div className="mt-10 hidden rounded-3xl bg-[#0D2B45] p-8 text-white sm:block">
+            <div className="text-3xl font-semibold text-[#B7D4E6]">
               Together, We Rise.
             </div>
             <p className="mt-3 max-w-md leading-7 text-white/80">
@@ -132,15 +133,15 @@ export default function SignupPage() {
           </div>
         </div>
 
-        <div className="mx-auto w-full max-w-lg rounded-3xl border border-[#E6E1D5] bg-white p-6 shadow-sm sm:p-10">
+        <div className="mx-auto w-full max-w-lg rounded-3xl border border-[#D9E4E8] bg-white p-6 shadow-sm sm:p-10">
           <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#B17A27]">
+            <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#1E5A6E]">
               Join the community
             </p>
-            <h2 className="mt-3 text-3xl font-bold tracking-tight">
+            <h2 className="mt-3 text-3xl font-bold tracking-tight text-[#0D2B45]">
               Create your account
             </h2>
-            <p className="mt-3 text-sm leading-6 text-[#64776B]">
+            <p className="mt-3 text-sm leading-6 text-[#607786]">
               Start your journey with Tose Opportunities Network.
             </p>
           </div>
@@ -157,14 +158,14 @@ export default function SignupPage() {
           {message && (
             <div
               role="status"
-              className="mt-6 rounded-xl border border-green-200 bg-green-50 p-4 text-sm leading-6 text-green-800"
+              className="mt-6 rounded-xl border border-[#B7D4E6] bg-[#F0F6F9] p-4 text-sm leading-6 text-[#0D2B45]"
             >
               {message}
               <p className="mt-3">
                 Already confirmed your email?{" "}
                 <Link
                   href="/login"
-                  className="font-semibold underline underline-offset-4"
+                  className="font-semibold text-[#1E5A6E] underline underline-offset-4"
                 >
                   Log in
                 </Link>
@@ -176,7 +177,7 @@ export default function SignupPage() {
             <div>
               <label
                 htmlFor="fullName"
-                className="mb-2 block text-sm font-semibold"
+                className="mb-2 block text-sm font-semibold text-[#0D2B45]"
               >
                 Full name
               </label>
@@ -190,14 +191,14 @@ export default function SignupPage() {
                 value={fullName}
                 onChange={(event) => setFullName(event.target.value)}
                 placeholder="Enter your full name"
-                className="w-full rounded-xl border border-[#DCDDD4] bg-[#FCFBF8] px-4 py-3 text-base text-[#123F34] outline-none transition placeholder:text-[#92998F] focus:border-[#123F34] focus:ring-2 focus:ring-[#123F34]/10"
+                className="w-full rounded-xl border border-[#D9E4E8] bg-[#FFFFFF] px-4 py-3 text-base text-[#0D2B45] outline-none transition placeholder:text-[#8295A0] focus:border-[#1E5A6E] focus:ring-2 focus:ring-[#1E5A6E]/10"
               />
             </div>
 
             <div>
               <label
                 htmlFor="email"
-                className="mb-2 block text-sm font-semibold"
+                className="mb-2 block text-sm font-semibold text-[#0D2B45]"
               >
                 Email address
               </label>
@@ -210,14 +211,14 @@ export default function SignupPage() {
                 value={email}
                 onChange={(event) => setEmail(event.target.value)}
                 placeholder="you@example.com"
-                className="w-full rounded-xl border border-[#DCDDD4] bg-[#FCFBF8] px-4 py-3 text-base text-[#123F34] outline-none transition placeholder:text-[#92998F] focus:border-[#123F34] focus:ring-2 focus:ring-[#123F34]/10"
+                className="w-full rounded-xl border border-[#D9E4E8] bg-[#FFFFFF] px-4 py-3 text-base text-[#0D2B45] outline-none transition placeholder:text-[#8295A0] focus:border-[#1E5A6E] focus:ring-2 focus:ring-[#1E5A6E]/10"
               />
             </div>
 
             <div>
               <label
                 htmlFor="password"
-                className="mb-2 block text-sm font-semibold"
+                className="mb-2 block text-sm font-semibold text-[#0D2B45]"
               >
                 Password
               </label>
@@ -232,12 +233,12 @@ export default function SignupPage() {
                   value={password}
                   onChange={(event) => setPassword(event.target.value)}
                   placeholder="At least 8 characters"
-                  className="w-full rounded-xl border border-[#DCDDD4] bg-[#FCFBF8] px-4 py-3 pr-20 text-base text-[#123F34] outline-none transition placeholder:text-[#92998F] focus:border-[#123F34] focus:ring-2 focus:ring-[#123F34]/10"
+                  className="w-full rounded-xl border border-[#D9E4E8] bg-white px-4 py-3 pr-20 text-base text-[#0D2B45] outline-none transition placeholder:text-[#8295A0] focus:border-[#1E5A6E] focus:ring-2 focus:ring-[#1E5A6E]/10"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg px-2 py-1 text-sm font-semibold text-[#123F34] hover:bg-[#E8F0E8]"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg px-2 py-1 text-sm font-semibold text-[#1E5A6E] hover:bg-[#F0F6F9]"
                 >
                   {showPassword ? "Hide" : "Show"}
                 </button>
@@ -247,7 +248,7 @@ export default function SignupPage() {
             <div>
               <label
                 htmlFor="confirmPassword"
-                className="mb-2 block text-sm font-semibold"
+                className="mb-2 block text-sm font-semibold text-[#0D2B45]"
               >
                 Confirm password
               </label>
@@ -261,39 +262,38 @@ export default function SignupPage() {
                 value={confirmPassword}
                 onChange={(event) => setConfirmPassword(event.target.value)}
                 placeholder="Enter your password again"
-                className="w-full rounded-xl border border-[#DCDDD4] bg-[#FCFBF8] px-4 py-3 text-base text-[#123F34] outline-none transition placeholder:text-[#92998F] focus:border-[#123F34] focus:ring-2 focus:ring-[#123F34]/10"
+                className="w-full rounded-xl border border-[#D9E4E8] bg-white px-4 py-3 text-base text-[#0D2B45] outline-none transition placeholder:text-[#8295A0] focus:border-[#1E5A6E] focus:ring-2 focus:ring-[#1E5A6E]/10"
               />
             </div>
 
             <button
               type="submit"
               disabled={loading || Boolean(message)}
-              className="w-full rounded-xl bg-[#123F34] px-5 py-3.5 font-semibold text-white transition hover:bg-[#1C5546] disabled:cursor-not-allowed disabled:opacity-60"
+              className="w-full rounded-xl bg-[#0D2B45] px-5 py-3.5 font-semibold text-white transition hover:bg-[#1E5A6E] disabled:cursor-not-allowed disabled:opacity-60"
             >
               {loading ? "Creating your account..." : "Create account"}
             </button>
           </form>
 
-          <p className="mt-7 text-center text-sm text-[#64776B]">
+          <p className="mt-7 text-center text-sm text-[#607786]">
             Already have an account?{" "}
             <Link
               href="/login"
-              className="font-bold text-[#123F34] underline decoration-[#E9B747] decoration-2 underline-offset-4 hover:text-[#1C5546]"
+              className="font-bold text-[#0D2B45] underline decoration-[#6BA7A0] decoration-2 underline-offset-4 hover:text-[#1E5A6E]"
             >
               Log in
             </Link>
           </p>
 
-          <p className="mt-6 text-center text-xs leading-5 text-[#92998F]">
+          <p className="mt-6 text-center text-xs leading-5 text-[#8295A0]">
             By creating an account, you agree to use TON respectfully and
             responsibly.
           </p>
         </div>
       </section>
 
-      <footer className="border-t border-[#E6E1D5] px-6 py-6 text-center text-sm text-[#64776B]">
-        © 2026 Tose Opportunities Network. Together, We
-        Rise.
+      <footer className="border-t border-[#D9E4E8] px-6 py-6 text-center text-sm text-[#607786]">
+        © 2026 Tose Opportunities Network. Together, We Rise.
       </footer>
     </main>
   );

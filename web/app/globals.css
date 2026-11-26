@@ -2,17 +2,27 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f8f4e9;
-  --foreground: #173b32;
+  /* TON Ocean-inspired brand palette */
+  --background: #F7F8F7;
+  --foreground: #0D2B45;
 
-  --ton-forest: #123f34;
-  --ton-forest-deep: #0b3028;
-  --ton-ivory: #f8f4e9;
-  --ton-gold: #e9b747;
-  --ton-clay: #d77b5b;
-  --ton-sage: #e8f0e8;
-  --ton-muted: #65766e;
-  --ton-border: #e4e3d9;
+  --ton-ocean: #0D2B45;
+  --ton-ocean-deep: #081E30;
+  --ton-teal: #1E5A6E;
+  --ton-seafoam: #6BA7A0;
+  --ton-sand: #DCC8AA;
+  --ton-sky: #B7D4E6;
+  --ton-white: #FFFFFF;
+
+  /* Compatibility with existing landing page styles */
+  --ton-forest: #0D2B45;
+  --ton-forest-deep: #081E30;
+  --ton-ivory: #F7F8F7;
+  --ton-gold: #6BA7A0;
+  --ton-clay: #1E5A6E;
+  --ton-sage: #E7F0EE;
+  --ton-muted: #607786;
+  --ton-border: #D9E4E8;
 }
 
 @theme inline {
@@ -41,7 +51,6 @@ body {
 }
 
 a {
-  color: inherit;
   text-decoration: none;
 }
 
@@ -51,13 +60,54 @@ a {
 }
 
 ::selection {
-  background: var(--ton-gold);
-  color: var(--ton-forest-deep);
+  background: var(--ton-seafoam);
+  color: var(--ton-ocean-deep);
 }
 
 :focus-visible {
-  outline: 3px solid var(--ton-clay);
+  outline: 3px solid var(--ton-teal);
   outline-offset: 4px;
+}
+
+/* Primary TON button */
+.ton-button-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  border: 1px solid var(--ton-ocean);
+  border-radius: 9999px;
+  background-color: var(--ton-ocean);
+  color: #FFFFFF !important;
+  font-weight: 700;
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.ton-button-primary:hover {
+  background-color: var(--ton-teal);
+  border-color: var(--ton-teal);
+  color: #FFFFFF !important;
+  transform: translateY(-1px);
+}
+
+/* Secondary TON button */
+.ton-button-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  border: 1px solid var(--ton-border);
+  border-radius: 9999px;
+  background-color: #FFFFFF;
+  color: var(--ton-ocean) !important;
+  font-weight: 700;
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.ton-button-secondary:hover {
+  background-color: #EAF1F4;
+  color: var(--ton-ocean) !important;
+  transform: translateY(-1px);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -69,60 +119,4 @@ a {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-}
-
-
-html,
-body {
-  background-color: #f8f4e9 !important;
-  color: #173b32 !important;
-}
-
-body {
-  font-family: Arial, Helvetica, sans-serif;
-}
-
-main {
-  background-color: #f8f4e9;
-  color: #173b32;
-}
-
-
-/* TON button styles */
-.ton-button-primary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.65rem;
-  border: 1px solid #123f34;
-  border-radius: 9999px;
-  background-color: #123f34;
-  color: #ffffff !important;
-  font-weight: 700;
-  transition: background-color 180ms ease, transform 180ms ease;
-}
-
-.ton-button-primary:hover {
-  background-color: #0b3028;
-  color: #ffffff !important;
-  transform: translateY(-1px);
-}
-
-.ton-button-secondary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.65rem;
-  border: 1px solid #b9c8bd;
-  border-radius: 9999px;
-  background-color: #f8f4e9;
-  color: #123f34 !important;
-  font-weight: 700;
-  transition: background-color 180ms ease, transform 180ms ease;
-}
-
-.ton-button-secondary:hover {
-  background-color: #e8f0e8;
-  color: #123f34 !important;
-  transform: translateY(-1px);
 }
