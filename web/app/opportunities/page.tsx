@@ -4,6 +4,8 @@
 import Link from "next/link";
 import { Suspense, useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
+import DashboardShell from "@/components/dashboard/DashboardShell";
+import { createClient } from "@/lib/supabase/client";
 
 const categories = [
   "All opportunities",
@@ -338,7 +340,7 @@ function OpportunityModal({
   );
 }
 
-function OpportunitiesContent() {
+function OpportunitiesContent({ isLoggedIn }: { isLoggedIn: boolean }) {
   const searchParams = useSearchParams();
 
   const [search, setSearch] = useState("");
@@ -349,6 +351,7 @@ function OpportunitiesContent() {
   const [sortBy, setSortBy] = useState("Recommended for you");
   const [selectedOpportunity, setSelectedOpportunity] =
     useState<Opportunity | null>(null);
+  const [savedIds, setSavedIds] = useState<string[]>([]);
 
   useEffect(() => {
     const requestedCategory = searchParams.get("category");
@@ -429,9 +432,10 @@ function OpportunitiesContent() {
     window.history.replaceState(null, "", url);
   }
 
-  return (
+  const page = (
     <main className="min-h-screen bg-[#F5F8FB] text-[#153956]">
       {/* Public navigation */}
+      {!isLoggedIn && (
       <header className="sticky top-0 z-50 border-b border-[#E0E8EF] bg-white">
         <nav className="mx-auto flex h-[76px] max-w-[1600px] items-center justify-between gap-5 px-5 sm:px-8">
           <Link href="/" className="flex items-center gap-3">
@@ -491,6 +495,7 @@ function OpportunitiesContent() {
           </div>
         </nav>
       </header>
+      )}
 
       {/* Page introduction */}
       <section className="mx-auto max-w-[1600px] px-5 pb-8 pt-10 sm:px-8 sm:pt-12">
@@ -676,16 +681,40 @@ function OpportunitiesContent() {
                 />
                 <button
                   type="button"
-                  aria-label="Sign in to save this opportunity"
-                  title="Sign in to save opportunities"
+                  aria-label={
+                    savedIds.includes(opportunity.id)
+                      ? "Remove saved opportunity"
+                      : isLoggedIn
+                        ? "Save this opportunity"
+                        : "Sign in to save this opportunity"
+                  }
+                  title={
+                    isLoggedIn
+                      ? savedIds.includes(opportunity.id)
+                        ? "Remove from saved (session only)"
+                        : "Save opportunity (session only)"
+                      : "Sign in to save opportunities"
+                  }
                   onClick={() => {
-                    window.location.assign("/login");
+                    if (!isLoggedIn) {
+                      window.location.assign("/login");
+                      return;
+                    }
+                    setSavedIds((current) =>
+                      current.includes(opportunity.id)
+                        ? current.filter((id) => id !== opportunity.id)
+                        : [...current, opportunity.id]
+                    );
                   }}
-                  className="rounded p-1 text-[#8293A0] transition hover:text-[#23649A]"
+                  className={`rounded p-1 transition ${
+                    savedIds.includes(opportunity.id)
+                      ? "text-[#23649A]"
+                      : "text-[#8293A0] hover:text-[#23649A]"
+                  }`}
                 >
                   <svg
                     viewBox="0 0 24 24"
-                    fill="none"
+                    fill={savedIds.includes(opportunity.id) ? "currentColor" : "none"}
                     stroke="currentColor"
                     strokeWidth="1.7"
                     className="h-5 w-5"
@@ -782,6 +811,7 @@ function OpportunitiesContent() {
       </section>
 
       {/* Membership prompt */}
+      {!isLoggedIn && (
       <section className="bg-[#EAF1F6] px-5 py-14 sm:px-8">
         <div className="mx-auto flex max-w-[1200px] flex-col items-center justify-between gap-7 rounded-2xl bg-[#153956] px-7 py-10 text-center text-white sm:px-12 md:flex-row md:text-left">
           <div className="max-w-xl">
@@ -806,7 +836,10 @@ function OpportunitiesContent() {
         </div>
       </section>
 
+      )}
+
       {/* Footer */}
+      {!isLoggedIn && (
       <footer className="bg-[#0D2B45] text-white">
         <div className="mx-auto flex max-w-[1600px] flex-col justify-between gap-5 px-5 py-8 sm:px-8 md:flex-row md:items-center">
           <div className="flex items-center gap-3">
@@ -839,6 +872,8 @@ function OpportunitiesContent() {
         </div>
       </footer>
 
+      )}
+
       {/* Opportunity detail modal */}
       {selectedOpportunity && (
         <OpportunityModal
@@ -848,6 +883,48 @@ function OpportunitiesContent() {
       )}
     </main>
   );
+
+  if (isLoggedIn) {
+    return <DashboardShell title="Opportunities">{page}</DashboardShell>;
+  }
+
+  return page;
+}
+
+function OpportunitiesAuth() {
+  const [authStatus, setAuthStatus] = useState<"loading" | "authenticated" | "guest">("loading");
+
+  useEffect(() => {
+    const supabase = createClient();
+    let mounted = true;
+
+    supabase.auth.getUser().then(({ data, error }) => {
+      if (mounted) {
+        setAuthStatus(!error && data.user ? "authenticated" : "guest");
+      }
+    }).catch(() => {
+      if (mounted) setAuthStatus("guest");
+    });
+
+    const { data: authListener } = supabase.auth.onAuthStateChange((_event, session) => {
+      if (mounted) setAuthStatus(session?.user ? "authenticated" : "guest");
+    });
+
+    return () => {
+      mounted = false;
+      authListener.subscription.unsubscribe();
+    };
+  }, []);
+
+  if (authStatus === "loading") {
+    return (
+      <main className="min-h-screen bg-[#F5F8FB] p-10 text-[#153956]">
+        Loading opportunities...
+      </main>
+    );
+  }
+
+  return <OpportunitiesContent isLoggedIn={authStatus === "authenticated"} />;
 }
 
 export default function OpportunitiesPage() {
@@ -859,7 +936,7 @@ export default function OpportunitiesPage() {
         </main>
       }
     >
-      <OpportunitiesContent />
+      <OpportunitiesAuth />
     </Suspense>
   );
 }

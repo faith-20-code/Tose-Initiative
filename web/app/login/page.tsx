@@ -22,10 +22,11 @@ export default function LoginPage() {
     try {
       const supabase = createClient();
 
-      const { error: loginError } = await supabase.auth.signInWithPassword({
-        email: email.trim(),
-        password,
-      });
+      const { data, error: loginError } =
+        await supabase.auth.signInWithPassword({
+          email: email.trim(),
+          password,
+        });
 
       if (loginError) {
         setError(
@@ -36,10 +37,27 @@ export default function LoginPage() {
         return;
       }
 
-      // Temporary destination until the dashboard and onboarding
-      // status checks are implemented.
-      window.location.assign("/");
-    } catch {
+      const user = data.user;
+
+      if (!user) {
+        setError("We couldn't retrieve your account. Please try again.");
+        return;
+      }
+
+      // Check whether the user has completed onboarding.
+      const onboarding = user.user_metadata?.onboarding;
+
+      const hasCompletedOnboarding =
+        onboarding?.completed === true;
+
+      // Send users to the appropriate page.
+      if (hasCompletedOnboarding) {
+        window.location.assign("/dashboard");
+      } else {
+        window.location.assign("/onboarding");
+      }
+    } catch (error) {
+      console.error("Login error:", error);
       setError("Something went wrong. Please try again.");
     } finally {
       setLoading(false);
@@ -59,12 +77,14 @@ export default function LoginPage() {
 
     try {
       const supabase = createClient();
-      const { error: resetError } = await supabase.auth.resetPasswordForEmail(
-        email.trim(),
-        {
-          redirectTo: `${window.location.origin}/login`,
-        }
-      );
+
+      const { error: resetError } =
+        await supabase.auth.resetPasswordForEmail(
+          email.trim(),
+          {
+            redirectTo: `${window.location.origin}/login`,
+          }
+        );
 
       if (resetError) {
         setError(resetError.message);

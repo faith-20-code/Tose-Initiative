@@ -221,12 +221,12 @@ export default function Home() {
             >
               Why TON
             </a>
-            <a
-              href="#about"
+            <Link
+              href="/about"
               className="text-sm text-[#526B78] transition hover:text-[#0D2B45]"
             >
               About
-            </a>
+            </Link>
           </div>
 
           {/* Desktop actions */}
@@ -318,13 +318,13 @@ export default function Home() {
                 Why TON
               </a>
 
-              <a
-                href="#about"
+              <Link
+                href="/about"
                 onClick={() => setMenuOpen(false)}
                 className="rounded-xl px-4 py-3.5 text-sm font-medium text-[#0D2B45] transition hover:bg-[#F4F7F8]"
               >
                 About
-              </a>
+              </Link>
 
               <div className="my-2 border-t border-[#D9E4E8]" />
 
@@ -788,12 +788,12 @@ export default function Home() {
               Tose Opportunities Network
             </h2>
             <div className="mt-5 flex flex-col items-start gap-3 text-sm text-white/75">
-              <a
+              <Link
                 className="transition hover:text-[#B7D4E6]"
-                href="#about"
+                href="/about"
               >
                 About TON
-              </a>
+              </Link>
               <Link
                 className="transition hover:text-[#B7D4E6]"
                 href="/login"

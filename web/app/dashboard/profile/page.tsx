@@ -2,172 +2,91 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { createClient } from "@/lib/supabase/client";
+import DashboardShell from "@/components/dashboard/DashboardShell";
 
-const navigation = [
-  { label: "Dashboard", icon: "▦", href: "/dashboard" },
-  { label: "Opportunities", icon: "◎", href: "/opportunities" },
-  { label: "My Journey", icon: "⌘", href: "/dashboard/journey" },
-  { label: "Career Development", icon: "▤", href: "/dashboard/career" },
-  { label: "Mentorship & Community", icon: "♧", href: "/dashboard/community" },
-  { label: "My Profile", icon: "♙", href: "/dashboard/profile" },
-];
+type ProfileDetails = {
+  fullName: string;
+  country: string;
+  city: string;
+  educationLevel: string;
+  institution: string;
+  fieldOfStudy: string;
+  interests: string[];
+  skills: string[];
+  goals: string[];
+};
 
-const interests = [
-  "Software Development",
-  "Artificial Intelligence",
-  "Data Science",
-  "Entrepreneurship",
-  "Leadership",
-  "Community Development",
-];
+const emptyProfile: ProfileDetails = {
+  fullName: "",
+  country: "",
+  city: "",
+  educationLevel: "",
+  institution: "",
+  fieldOfStudy: "",
+  interests: [],
+  skills: [],
+  goals: [],
+};
 
-const skills = [
-  "JavaScript",
-  "React",
-  "Python",
-  "Communication",
-  "Problem-solving",
-  "Teamwork",
-];
-
-const goals = [
-  "Secure an internship",
-  "Build professional experience",
-  "Develop technical skills",
-  "Grow my professional network",
-];
+function displayValue(value: string) {
+  return value.trim() || "Not provided";
+}
 
 export default function ProfilePage() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [profile, setProfile] = useState<ProfileDetails>(emptyProfile);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    let isMounted = true;
+
+    async function loadProfile() {
+      try {
+        const supabase = createClient();
+        const { data: { user }, error } = await supabase.auth.getUser();
+        if (error || !user) return;
+
+        const metadata = user.user_metadata ?? {};
+        const onboarding = metadata.onboarding ?? {};
+        const fullName = metadata.full_name?.trim() || user.email?.split("@")[0] || "";
+        const rawSkills = onboarding.skills;
+
+        if (isMounted) {
+          setProfile({
+            fullName,
+            country: onboarding.country || "",
+            city: onboarding.city || "",
+            educationLevel: onboarding.educationLevel || "",
+            institution: onboarding.institution || "",
+            fieldOfStudy: onboarding.fieldOfStudy || "",
+            interests: Array.isArray(onboarding.interests) ? onboarding.interests : [],
+            skills: Array.isArray(rawSkills)
+              ? rawSkills
+              : typeof rawSkills === "string"
+                ? rawSkills.split(/[,\n]/).map((skill: string) => skill.trim()).filter(Boolean)
+                : [],
+            goals: Array.isArray(onboarding.goals) ? onboarding.goals : [],
+          });
+        }
+      } finally {
+        if (isMounted) setLoading(false);
+      }
+    }
+
+    loadProfile();
+    return () => { isMounted = false; };
+  }, []);
+
+  const nameParts = profile.fullName.split(/\s+/).filter(Boolean);
+  const initials = nameParts.map((part) => part[0]).join("").slice(0, 2).toUpperCase() || "U";
 
   return (
-    <div className="min-h-screen bg-[#F5F8FB] text-[#153956]">
-
-      {mobileMenuOpen && (
-        <button
-          aria-label="Close navigation"
-          onClick={() => setMobileMenuOpen(false)}
-          className="fixed inset-0 z-40 bg-black/40 lg:hidden"
-        />
-      )}
-
-      {/* Sidebar */}
-      <aside
-        className={`fixed inset-y-0 left-0 z-50 flex w-[260px] flex-col overflow-y-auto bg-[#153956] text-white transition-transform duration-300 lg:translate-x-0 ${
-          mobileMenuOpen ? "translate-x-0" : "-translate-x-full"
-        }`}
-      >
-        <div className="shrink-0 border-b border-white/10 px-6 py-7">
-          <Link href="/" className="flex items-center gap-3">
-            <span className="text-4xl font-black tracking-tighter">
-              ton<span className="text-[#E9B747]">.</span>
-            </span>
-            <span className="border-l border-white/25 pl-3 text-[9px] font-medium uppercase leading-4 tracking-wide text-[#D5E3EC]">
-              Tose Opportunities
-              <br />
-              Network
-            </span>
-          </Link>
-
-          <div className="mt-6 rounded-lg border border-white/15 bg-white/5 px-3 py-3 text-xs text-[#D5E3EC]">
-            <span className="mr-2 text-[#E9B747]">●</span>
-            Together, we move forward.
-          </div>
-        </div>
-
-        <div className="shrink-0 px-4 pt-7">
-          <p className="mb-4 px-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#9CB5C8]">
-            Your workspace
-          </p>
-
-          <nav className="space-y-1">
-            {navigation.map((item) => (
-              <Link
-                key={item.label}
-                href={item.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className={`flex items-center gap-3 rounded-lg px-3 py-3 text-sm transition ${
-                  item.label === "My Profile"
-                    ? "bg-[#315A78] font-semibold text-white"
-                    : "text-[#D5E3EC] hover:bg-white/10"
-                }`}
-              >
-                <span className="w-5 text-center text-lg">{item.icon}</span>
-                {item.label}
-              </Link>
-            ))}
-          </nav>
-        </div>
-
-        <div className="mt-auto shrink-0 px-4 pb-5 pt-8">
-          <div className="rounded-xl border border-white/15 bg-[#204866] p-4">
-            <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-lg bg-[#E9B747]/15 text-xl text-[#E9B747]">
-              ♧
-            </div>
-            <h3 className="text-sm font-bold">Better, together.</h3>
-            <p className="mt-2 text-xs leading-5 text-[#D5E3EC]">
-              Opportunities and updates, straight to your WhatsApp.
-            </p>
-            <a
-              href="#whatsapp-channel"
-              className="mt-4 inline-block text-xs font-semibold text-[#E9B747] hover:underline"
-            >
-              Explore our channel ↗
-            </a>
-          </div>
-
-          <div className="mt-5 border-t border-white/10 pt-4">
-            <Link href="/" className="text-xs text-[#D5E3EC] hover:text-white">
-              ? Help & about TON
-            </Link>
-            <p className="mt-3 text-[10px] text-[#9CB5C8]">
-              Made for your next chapter.
-            </p>
-          </div>
-        </div>
-      </aside>
-
-      {/* Main content */}
-      <div className="min-h-screen lg:ml-[260px]">
-
-        {/* Header */}
-        <header className="sticky top-0 z-30 flex h-[76px] items-center justify-between border-b border-[#E1E9EF] bg-white px-5 sm:px-8">
-          <div className="flex items-center gap-3">
-            <button
-              onClick={() => setMobileMenuOpen(true)}
-              aria-label="Open navigation"
-              className="rounded-lg border border-[#DCE5EB] px-3 py-2 text-lg lg:hidden"
-            >
-              ☰
-            </button>
-            <span className="text-sm font-semibold">My Profile</span>
-          </div>
-
-          <div className="flex items-center gap-4 sm:gap-6">
-            <div className="hidden items-center gap-2 text-xs text-[#718594] sm:flex">
-              ⌖ &nbsp; Zimbabwe <span>⌄</span>
-            </div>
-            <button
-              aria-label="Notifications"
-              className="relative text-xl text-[#536E80]"
-            >
-              ♧
-              <span className="absolute -right-1 -top-0.5 h-2 w-2 rounded-full bg-[#E9B747]" />
-            </button>
-            <div className="flex items-center gap-3 border-l border-[#E1E9EF] pl-4 sm:pl-6">
-              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#F1E2CE] text-xs font-bold text-[#805E3A]">
-                TM
-              </div>
-              <div className="hidden sm:block">
-                <p className="text-xs font-bold">Welcome!</p>
-                <p className="mt-1 text-[10px] text-[#8293A0]">
-                  Your workspace
-                </p>
-              </div>
-            </div>
-          </div>
-        </header>
+    <DashboardShell title="My Profile">
+      <div className="min-h-screen bg-[#F5F8FB] text-[#153956]">
+        {loading && (
+          <p className="mb-4 text-xs text-[#8293A0]">Loading your profile...</p>
+        )}
 
         <main className="mx-auto max-w-[1500px] space-y-8 px-5 py-8 sm:px-8">
 
@@ -191,16 +110,16 @@ export default function ProfilePage() {
             <div className="rounded-2xl border border-[#E0E8EF] bg-white p-6 sm:p-8">
               <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
                 <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-[#E6F0FA] text-2xl font-bold text-[#23649A]">
-                  TM
+                  {initials}
                 </div>
 
                 <div className="flex-1">
                   <p className="text-[9px] font-semibold uppercase tracking-wider text-[#B68B45]">
                     Member profile
                   </p>
-                  <h2 className="mt-2 text-2xl font-bold">Tariro M.</h2>
+                  <h2 className="mt-2 text-2xl font-bold">{displayValue(profile.fullName)}</h2>
                   <p className="mt-1 text-sm text-[#718594]">
-                    Student · Zimbabwe
+                    {displayValue(profile.educationLevel)} · {displayValue(profile.country)}
                   </p>
                   <p className="mt-3 text-xs leading-6 text-[#718594]">
                     Building skills, exploring opportunities and working
@@ -258,12 +177,12 @@ export default function ProfilePage() {
 
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {[
-                ["Full name", "Tariro M."],
-                ["Country", "Zimbabwe"],
-                ["City", "Harare"],
-                ["Education level", "Undergraduate"],
-                ["Institution", "University / College"],
-                ["Field of study", "Not yet specified"],
+                ["Full name", displayValue(profile.fullName)],
+                ["Country", displayValue(profile.country)],
+                ["City", displayValue(profile.city)],
+                ["Education level", displayValue(profile.educationLevel)],
+                ["Institution", displayValue(profile.institution)],
+                ["Field of study", displayValue(profile.fieldOfStudy)],
               ].map(([label, value]) => (
                 <div key={label}>
                   <p className="text-[10px] text-[#8293A0]">{label}</p>
@@ -283,7 +202,7 @@ export default function ProfilePage() {
             </div>
 
             <div className="flex flex-wrap gap-2">
-              {interests.map((interest) => (
+              {(loading ? [] : profile.interests).map((interest) => (
                 <span
                   key={interest}
                   className="rounded-full border border-[#DCE5EB] bg-[#F7F9FB] px-4 py-2.5 text-xs text-[#526B7B]"
@@ -304,7 +223,7 @@ export default function ProfilePage() {
             </div>
 
             <div className="flex flex-wrap gap-2">
-              {skills.map((skill) => (
+              {(loading ? [] : profile.skills).map((skill) => (
                 <span
                   key={skill}
                   className="rounded-lg bg-[#EAF1FD] px-4 py-2.5 text-xs font-medium text-[#4775C1]"
@@ -325,7 +244,7 @@ export default function ProfilePage() {
             </div>
 
             <div className="grid gap-3 sm:grid-cols-2">
-              {goals.map((goal, index) => (
+              {(loading ? [] : profile.goals).map((goal, index) => (
                 <div
                   key={goal}
                   className="flex items-center gap-3 rounded-lg bg-[#F7F9FB] p-4"
@@ -373,6 +292,6 @@ export default function ProfilePage() {
           </footer>
         </main>
       </div>
-    </div>
+    </DashboardShell>
   );
 }

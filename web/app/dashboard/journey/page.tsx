@@ -3,6 +3,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import DashboardShell from "@/components/dashboard/DashboardShell";
 
 type Goal = {
   id: number;
@@ -75,14 +76,6 @@ const savedOpportunities = [
   },
 ];
 
-const navigation = [
-  { label: "Dashboard", icon: "▦", href: "/dashboard" },
-  { label: "Opportunities", icon: "◎", href: "/opportunities" },
-  { label: "My Journey", icon: "⌘", href: "/dashboard/journey" },
-  { label: "Career Development", icon: "▤", href: "/dashboard/career" },
-  { label: "Mentorship & Community", icon: "♧", href: "/dashboard/community" },
-  { label: "My Profile", icon: "♙", href: "/dashboard/profile" },
-];
 
 const statusStyles: Record<string, string> = {
   Applied: "bg-[#EAF1FF] text-[#4778D5]",
@@ -96,7 +89,6 @@ export default function JourneyPage() {
   const [activeTab, setActiveTab] = useState("All applications");
   const [showGoalForm, setShowGoalForm] = useState(false);
   const [newGoal, setNewGoal] = useState("");
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const applications = initialApplications.filter((application) =>
     activeTab === "All applications"
@@ -140,126 +132,8 @@ export default function JourneyPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F5F8FB] text-[#153956]">
-
-      {mobileMenuOpen && (
-        <button
-          aria-label="Close navigation"
-          onClick={() => setMobileMenuOpen(false)}
-          className="fixed inset-0 z-40 bg-black/40 lg:hidden"
-        />
-      )}
-
-      {/* Sidebar */}
-      <aside
-        className={`fixed inset-y-0 left-0 z-50 flex w-[260px] flex-col bg-[#153956] text-white transition-transform duration-300 lg:translate-x-0 ${
-          mobileMenuOpen ? "translate-x-0" : "-translate-x-full"
-        }`}
-      >
-        <div className="border-b border-white/10 px-6 py-7">
-          <Link href="/" className="flex items-center gap-3">
-            <span className="text-4xl font-black tracking-tighter">
-              ton<span className="text-[#E9B747]">.</span>
-            </span>
-            <span className="border-l border-white/25 pl-3 text-[9px] font-medium uppercase leading-4 tracking-wide text-[#D5E3EC]">
-              Tose Opportunities
-              <br />
-              Network
-            </span>
-          </Link>
-
-          <div className="mt-6 rounded-lg border border-white/15 bg-white/5 px-3 py-3 text-xs text-[#D5E3EC]">
-            <span className="mr-2 text-[#E9B747]">●</span>
-            Together, we move forward.
-          </div>
-        </div>
-
-        <div className="px-4 pt-7">
-          <p className="mb-4 px-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#9CB5C8]">
-            Your workspace
-          </p>
-
-          <nav className="space-y-1">
-            {navigation.map((item) => (
-              <Link
-                key={item.label}
-                href={item.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className={`flex items-center gap-3 rounded-lg px-3 py-3 text-sm transition ${
-                  item.label === "My Journey"
-                    ? "bg-[#315A78] font-semibold text-white"
-                    : "text-[#D5E3EC] hover:bg-white/10"
-                }`}
-              >
-                <span className="w-5 text-center text-lg">{item.icon}</span>
-                {item.label}
-              </Link>
-            ))}
-          </nav>
-        </div>
-
-        <div className="mt-auto px-4 pb-5">
-          <div className="rounded-xl border border-white/15 bg-[#204866] p-4">
-            <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-lg bg-[#E9B747]/15 text-xl text-[#E9B747]">
-              ♧
-            </div>
-            <h3 className="text-sm font-bold">Better, together.</h3>
-            <p className="mt-2 text-xs leading-5 text-[#D5E3EC]">
-              Opportunities and updates, straight to your WhatsApp.
-            </p>
-            <a href="#" className="mt-4 inline-block text-xs font-semibold text-[#E9B747]">
-              Explore our channel ↗
-            </a>
-          </div>
-
-          <div className="mt-5 border-t border-white/10 pt-4">
-            <Link href="/" className="text-xs text-[#D5E3EC] hover:text-white">
-              ? Help & about TON
-            </Link>
-            <p className="mt-3 text-[10px] text-[#9CB5C8]">
-              Made for your next chapter.
-            </p>
-          </div>
-        </div>
-      </aside>
-
-      {/* Main page */}
-      <div className="min-h-screen lg:ml-[260px]">
-
-        {/* Header */}
-        <header className="sticky top-0 z-30 flex h-[76px] items-center justify-between border-b border-[#E1E9EF] bg-white px-5 sm:px-8">
-          <div className="flex items-center gap-3">
-            <button
-              onClick={() => setMobileMenuOpen(true)}
-              aria-label="Open navigation"
-              className="rounded-lg border border-[#DCE5EB] px-3 py-2 text-lg lg:hidden"
-            >
-              ☰
-            </button>
-            <span className="text-sm font-semibold">My Journey</span>
-          </div>
-
-          <div className="flex items-center gap-4 sm:gap-6">
-            <div className="hidden items-center gap-2 text-xs text-[#718594] sm:flex">
-              ⌖ &nbsp; Zimbabwe <span>⌄</span>
-            </div>
-            <button aria-label="Notifications" className="relative text-xl text-[#536E80]">
-              ♧
-              <span className="absolute -right-1 -top-0.5 h-2 w-2 rounded-full bg-[#E9B747]" />
-            </button>
-            <div className="flex items-center gap-3 border-l border-[#E1E9EF] pl-4 sm:pl-6">
-              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#F1E2CE] text-xs font-bold text-[#805E3A]">
-                TM
-              </div>
-              <div className="hidden sm:block">
-                <p className="text-xs font-bold">Tar iro M.</p>
-                <p className="mt-1 text-[10px] text-[#8293A0]">Demo workspace</p>
-              </div>
-            </div>
-          </div>
-        </header>
-
-        <main className="mx-auto max-w-[1600px] space-y-9 px-5 py-8 sm:px-8">
+    <DashboardShell title="My Journey">
+      <main className="mx-auto max-w-[1600px] space-y-9 px-5 py-8 sm:px-8">
 
           {/* Introduction */}
           <section className="flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
@@ -595,8 +469,7 @@ export default function JourneyPage() {
               <Link href="/" className="hover:text-[#23649A]">Accessibility</Link>
             </div>
           </footer>
-        </main>
-      </div>
-    </div>
+      </main>
+    </DashboardShell>
   );
 }
