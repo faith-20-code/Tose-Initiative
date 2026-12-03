@@ -1,0 +1,2 @@
+kind,title,description,url,provider,pathways,fields,levels,funding,location,is_zimbabwean,opens_on,deadline,is_published
+scholarship,Example Scholarship,Short description,https://example.com/s,Example Org,"{study_learn}","{computer_science}","{masters}",fully_funded,Germany,false,,2027-01-15,true
