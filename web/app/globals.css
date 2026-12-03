@@ -1,26 +1,122 @@
+
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* TON Ocean-inspired brand palette */
+  --background: #F7F8F7;
+  --foreground: #0D2B45;
+
+  --ton-ocean: #0D2B45;
+  --ton-ocean-deep: #081E30;
+  --ton-teal: #1E5A6E;
+  --ton-seafoam: #6BA7A0;
+  --ton-sand: #DCC8AA;
+  --ton-sky: #B7D4E6;
+  --ton-white: #FFFFFF;
+
+  /* Compatibility with existing landing page styles */
+  --ton-forest: #0D2B45;
+  --ton-forest-deep: #081E30;
+  --ton-ivory: #F7F8F7;
+  --ton-gold: #6BA7A0;
+  --ton-clay: #1E5A6E;
+  --ton-sage: #E7F0EE;
+  --ton-muted: #607786;
+  --ton-border: #D9E4E8;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: Arial, Helvetica, sans-serif;
+  --font-mono: monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
 }
 
 body {
+  margin: 0;
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a {
+  text-decoration: none;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: var(--ton-seafoam);
+  color: var(--ton-ocean-deep);
+}
+
+:focus-visible {
+  outline: 3px solid var(--ton-teal);
+  outline-offset: 4px;
+}
+
+/* Primary TON button */
+.ton-button-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  border: 1px solid var(--ton-ocean);
+  border-radius: 9999px;
+  background-color: var(--ton-ocean);
+  color: #FFFFFF !important;
+  font-weight: 700;
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.ton-button-primary:hover {
+  background-color: var(--ton-teal);
+  border-color: var(--ton-teal);
+  color: #FFFFFF !important;
+  transform: translateY(-1px);
+}
+
+/* Secondary TON button */
+.ton-button-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  border: 1px solid var(--ton-border);
+  border-radius: 9999px;
+  background-color: #FFFFFF;
+  color: var(--ton-ocean) !important;
+  font-weight: 700;
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.ton-button-secondary:hover {
+  background-color: #EAF1F4;
+  color: var(--ton-ocean) !important;
+  transform: translateY(-1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
