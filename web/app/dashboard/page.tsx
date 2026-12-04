@@ -17,6 +17,7 @@ const opportunities = [
     benefit: "Paid internship",
     deadline: "28 January 2027",
     status: "Potential match",
+    match: 96,
     icon: "💼",
     added: 2,
   },
@@ -30,6 +31,7 @@ const opportunities = [
     benefit: "Fully funded",
     deadline: "15 February 2027",
     status: "Potential match",
+    match: 91,
     icon: "🎓",
     added: 1,
   },
@@ -43,6 +45,7 @@ const opportunities = [
     benefit: "Entry-level position",
     deadline: "10 February 2027",
     status: "Recently added",
+    match: 88,
     icon: "💻",
     added: 0,
   },
@@ -56,6 +59,7 @@ const opportunities = [
     benefit: "Free course",
     deadline: "20 February 2027",
     status: "Recently added",
+    match: 84,
     icon: "📚",
     added: 0,
   },
@@ -364,21 +368,9 @@ export default function DashboardPage() {
                         {item.icon}
                       </div>
 
-                      <button
-                        onClick={() => toggleSaved(item.id)}
-                        aria-label={
-                          saved.includes(item.id)
-                            ? "Remove saved opportunity"
-                            : "Save opportunity"
-                        }
-                        className={`text-xl transition ${
-                          saved.includes(item.id)
-                            ? "text-[#23649A]"
-                            : "text-[#8293A0] hover:text-[#23649A]"
-                        }`}
-                      >
-                        {saved.includes(item.id) ? "♥" : "♧"}
-                      </button>
+                      <span className="rounded-full bg-[#EDF5F4] px-2.5 py-1 text-[10px] font-semibold text-[#397E78]">
+                        {item.match}% match*
+                      </span>
                     </div>
 
                     <div className="mt-5 flex flex-wrap items-center gap-2">
@@ -392,7 +384,12 @@ export default function DashboardPage() {
                     </div>
 
                     <h3 className="mt-3 text-base font-bold text-[#153956]">
-                      {item.title}
+                      <Link
+                        href={`/opportunities?opportunity=demo-${item.id}`}
+                        className="transition hover:text-[#23649A] hover:underline"
+                      >
+                        {item.title}
+                      </Link>
                     </h3>
 
                     <p className="mt-1 text-xs text-[#718594]">
@@ -407,26 +404,138 @@ export default function DashboardPage() {
                       <p>▣ &nbsp; {item.benefit}</p>
                     </div>
 
-                    <div className="mt-5 flex items-center justify-between border-t border-[#E9EEF2] pt-4">
+                    <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#E9EEF2] pt-4">
                       <span className="text-[10px] text-[#8293A0]">
                         ◷ &nbsp; Closes {item.deadline}
                       </span>
 
-                      <Link
-                        href={`/opportunities/demo-${item.id}`}
-                        className="text-[11px] font-semibold text-[#23649A] hover:text-[#153956]"
+                      <div className="flex flex-wrap items-center gap-2">
+                        <Link
+                          href={`/opportunities?opportunity=demo-${item.id}`}
+                          className="rounded-lg border border-[#DCE5EB] px-3 py-2 text-[11px] font-semibold text-[#23649A] transition hover:border-[#B8CCDE] hover:bg-[#F5F8FB]"
+                        >
+                          View opportunity
+                        </Link>
+                        <button
+                        type="button"
+                        onClick={() => toggleSaved(item.id)}
+                        aria-pressed={saved.includes(item.id)}
+                        className={`rounded-lg px-3 py-2 text-[11px] font-semibold transition ${
+                          saved.includes(item.id)
+                            ? "border border-[#B9D8D2] bg-[#EDF7F4] text-[#397E78]"
+                            : "bg-[#23649A] text-white hover:bg-[#153956]"
+                        }`}
                       >
-                        View details ↗
-                      </Link>
+                        {saved.includes(item.id) ? "✓ Interested · Saved" : "I'm interested"}
+                        </button>
+                      </div>
                     </div>
                   </article>
                 ))}
               </div>
 
               <p className="mt-3 text-[10px] text-[#8293A0]">
-                ⓘ Demonstration listings. Matching suggests relevance, not
-                eligibility or selection.
+                *Illustrative match scores for this frontend demonstration. Matching suggests relevance, not
+                eligibility or selection. Sample listings are fictional.
               </p>
+
+              {/* Saved opportunities and deadline reminders */}
+              <div className="mt-7 grid gap-4 xl:grid-cols-2">
+                <section className="rounded-xl border border-[#E0E8EF] bg-white p-5">
+                  <div className="flex items-start justify-between gap-3">
+                    <div>
+                      <h3 className="text-base font-bold text-[#153956]">Your saved opportunities</h3>
+                      <p className="mt-1 text-xs text-[#8293A0]">
+                        Expressing interest saves an opportunity here.
+                      </p>
+                    </div>
+                    <span className="rounded-full bg-[#EDF3F8] px-2.5 py-1 text-xs font-semibold text-[#23649A]">
+                      {saved.length} saved
+                    </span>
+                  </div>
+
+                  {saved.length > 0 ? (
+                    <div className="mt-4 space-y-3">
+                      {opportunities.filter((item) => saved.includes(item.id)).map((item) => (
+                        <div key={item.id} className="flex items-start gap-3 rounded-lg bg-[#F6F9FB] p-3">
+                          <span className="text-xl">{item.icon}</span>
+                          <div className="min-w-0 flex-1">
+                            <Link
+                              href={`/opportunities?opportunity=demo-${item.id}`}
+                              className="text-xs font-semibold text-[#153956] hover:text-[#23649A] hover:underline"
+                            >
+                              {item.title}
+                            </Link>
+                            <p className="mt-1 text-[10px] text-[#718594]">
+                              Interest expressed · Reminder preview enabled
+                            </p>
+                            <p className="mt-1 text-[10px] text-[#718594]">Deadline: {item.deadline}</p>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => toggleSaved(item.id)}
+                            className="shrink-0 text-[10px] font-semibold text-[#A05D5D] hover:underline"
+                            aria-label={`Remove ${item.title} from saved opportunities`}
+                          >
+                            Remove
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <div className="mt-4 rounded-lg border border-dashed border-[#D6E1E8] px-4 py-6 text-center">
+                      <p className="text-sm font-semibold text-[#526B78]">Nothing saved yet</p>
+                      <p className="mt-1 text-xs leading-5 text-[#8293A0]">
+                        Select “I'm interested” on an opportunity to save it and preview its deadline reminder.
+                      </p>
+                    </div>
+                  )}
+                </section>
+
+                <section className="rounded-xl border border-[#E0E8EF] bg-white p-5">
+                  <div>
+                    <h3 className="text-base font-bold text-[#153956]">Upcoming deadline reminders</h3>
+                    <p className="mt-1 text-xs text-[#8293A0]">
+                      A preview of reminders for opportunities you've saved.
+                    </p>
+                  </div>
+
+                  {saved.length > 0 ? (
+                    <div className="mt-4 space-y-3">
+                      {opportunities.filter((item) => saved.includes(item.id)).map((item) => (
+                        <div key={item.id} className="flex items-center gap-3 rounded-lg bg-[#FCF8F0] p-3">
+                          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#F5EBD9] text-lg text-[#A87831]">◷</span>
+                          <div className="min-w-0 flex-1">
+                            <Link
+                              href={`/opportunities?opportunity=demo-${item.id}`}
+                              className="text-xs font-semibold text-[#704F28] hover:underline"
+                            >
+                              {item.title}
+                            </Link>
+                            <p className="mt-1 text-[10px] text-[#987B56]">
+                              Deadline: {item.deadline}
+                            </p>
+                            <p className="mt-1 text-[10px] text-[#987B56]">
+                              Reminder preview: 3 days before closing
+                            </p>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <div className="mt-4 rounded-lg border border-dashed border-[#E8DCC8] px-4 py-6 text-center">
+                      <p className="text-sm font-semibold text-[#704F28]">No reminders to show</p>
+                      <p className="mt-1 text-xs leading-5 text-[#987B56]">
+                        Your reminder list will appear here when you express interest in an opportunity.
+                      </p>
+                    </div>
+                  )}
+
+                  <p className="mt-3 text-[10px] leading-5 text-[#A1845E]">
+                    Frontend preview only. Actual email or in-app notifications will require backend integration.
+                  </p>
+                </section>
+              </div>
             </div>
 
             {/* Right column */}

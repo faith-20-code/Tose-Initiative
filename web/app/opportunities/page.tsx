@@ -363,6 +363,21 @@ function OpportunitiesContent({ isLoggedIn }: { isLoggedIn: boolean }) {
     setCategory(matchingCategory || "All opportunities");
   }, [searchParams]);
 
+  // Open a specific opportunity when arriving from a dashboard recommendation.
+  useEffect(() => {
+    const requestedOpportunity = searchParams.get("opportunity");
+
+    if (!requestedOpportunity) return;
+
+    const matchingOpportunity = opportunities.find(
+      (item) => item.id === requestedOpportunity
+    );
+
+    if (matchingOpportunity) {
+      setSelectedOpportunity(matchingOpportunity);
+    }
+  }, [searchParams]);
+
   const filteredOpportunities = useMemo(() => {
     let results = opportunities.filter((opportunity) => {
       const searchMatch = `${opportunity.title} ${opportunity.provider} ${opportunity.description} ${opportunity.category}`

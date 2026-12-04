@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { Suspense, useEffect, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 
 type DashboardShellProps = {
@@ -24,7 +24,7 @@ const navigation = [
   { label: "Settings", icon: "⚙", href: "/dashboard/settings" },
 ];
 
-export default function DashboardShell({
+function DashboardShellContent({
   title,
   children,
 }: DashboardShellProps) {
@@ -285,5 +285,28 @@ export default function DashboardShell({
         {children}
       </div>
     </div>
+  );
+}
+
+export default function DashboardShell(props: DashboardShellProps) {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen bg-[#F5F8FB] text-[#153956]">
+          <div className="flex h-[76px] items-center border-b border-[#E1E9EF] bg-white px-5 sm:px-8">
+            <span className="text-sm font-semibold">{props.title}</span>
+          </div>
+          <main className="px-5 py-8 sm:px-8">
+            <div className="mx-auto max-w-7xl rounded-xl border border-[#E1E9EF] bg-white p-6 text-sm text-[#718594]">
+              Loading workspace...
+            </div>
+          </main>
+        </div>
+      }
+    >
+      <DashboardShellContent title={props.title}>
+        {props.children}
+      </DashboardShellContent>
+    </Suspense>
   );
 }
