@@ -121,6 +121,138 @@ const guides = {
     closing:
       "You don't need a large collection of projects to begin. A few well-explained examples can provide a meaningful picture of your abilities.",
   },
+
+  "build-your-linkedin-profile": {
+    category: "Professional branding",
+    readTime: "7 min read",
+    title: "Build a LinkedIn profile that stands out",
+    introduction:
+      "A professional profile helps people understand your interests, experience and abilities. You can create a useful LinkedIn presence even while you are still studying or building your first work experiences.",
+    sections: [
+      {
+        heading: "Use a clear, professional introduction",
+        content:
+          "Choose a clear profile photo and write a headline that describes your current direction. Include your area of study, the skills you are developing and the fields you are interested in. Keep your headline honest and specific.",
+      },
+      {
+        heading: "Write an About section that sounds like you",
+        content:
+          "Briefly explain what you are studying or working towards, what interests you and the strengths you are developing. Mention relevant projects or opportunities you would like to explore. Keep the language natural and focused.",
+      },
+      {
+        heading: "Show your experience and skills",
+        content:
+          "Include internships, volunteering, student leadership, coursework and personal projects where relevant. Describe your contribution and what you learned. Add skills that you can support with examples.",
+      },
+      {
+        heading: "Build your network thoughtfully",
+        content:
+          "Connect with classmates, lecturers, colleagues, alumni and professionals in areas that interest you. When sending a connection request, include a short note explaining why you would like to connect.",
+      },
+      {
+        heading: "Keep your profile active and accurate",
+        content:
+          "Review your profile as you gain experience. Share meaningful project updates, learning milestones or professional interests when you have something useful to contribute. Check that your contact details and links are current.",
+      },
+    ],
+    checklist: [
+      "My profile photo and headline are clear and professional.",
+      "My About section explains my interests and direction.",
+      "My education, experience and projects are up to date.",
+      "My listed skills reflect abilities I can demonstrate.",
+      "My profile links and contact details work.",
+    ],
+    closing:
+      "Your LinkedIn profile does not need to look like the profile of someone with years of experience. It should give an honest, clear picture of where you are now and the direction in which you are growing.",
+  },
+
+  "workplace-communication-skills": {
+    category: "Workplace skills",
+    readTime: "6 min read",
+    title: "Communication skills for the workplace",
+    introduction:
+      "Good workplace communication is about sharing information clearly, listening to others and working respectfully with different people. These skills matter in internships, jobs, group projects and volunteer environments.",
+    sections: [
+      {
+        heading: "Communicate clearly and professionally",
+        content:
+          "Think about the purpose of your message and the person receiving it. Use clear language, provide important details and choose an appropriate channel. In emails and workplace messages, use a helpful subject, a respectful greeting and a clear request or update.",
+      },
+      {
+        heading: "Practise active listening",
+        content:
+          "Give people your attention, avoid interrupting and ask questions when something is unclear. Summarise important instructions in your own words to confirm that you have understood them correctly.",
+      },
+      {
+        heading: "Work well in a team",
+        content:
+          "Share updates, respect different perspectives and be clear about your responsibilities. Let teammates know early if you are facing a challenge or may miss an agreed deadline. Give feedback that focuses on the work rather than attacking the person.",
+      },
+      {
+        heading: "Handle disagreement respectfully",
+        content:
+          "Stay calm, listen to the other person's point of view and explain your concerns using specific examples. Focus on finding a practical solution. If an issue cannot be resolved directly, use the appropriate supervisor or support process.",
+      },
+      {
+        heading: "Adapt to different situations",
+        content:
+          "A conversation with a colleague, a formal email to a supervisor and a presentation to a group require different approaches. Consider the setting, audience and level of detail needed, while remaining respectful and authentic.",
+      },
+    ],
+    checklist: [
+      "I communicate my ideas in a clear and respectful way.",
+      "I listen carefully and ask questions when necessary.",
+      "I provide timely updates when working with others.",
+      "I give and receive constructive feedback professionally.",
+      "I adapt my communication to the audience and situation.",
+    ],
+    closing:
+      "Communication improves with practice. Look for opportunities in class projects, volunteering and everyday teamwork to practise listening, explaining ideas and collaborating respectfully.",
+  },
+
+  "finding-your-career-direction": {
+    category: "Career planning",
+    readTime: "7 min read",
+    title: "Finding a career direction that fits you",
+    introduction:
+      "Choosing a career direction does not mean deciding everything about your future at once. It is a process of understanding yourself, exploring possibilities and taking small steps that help you make informed decisions.",
+    sections: [
+      {
+        heading: "Understand your interests",
+        content:
+          "Notice the subjects, activities and problems that hold your attention. Think about the tasks you enjoy, the topics you naturally explore and the kinds of challenges you would like to work on. Interests can provide useful clues, even if they change over time.",
+      },
+      {
+        heading: "Identify your strengths and skills",
+        content:
+          "Consider what you do well and what others often ask you to help with. Include technical abilities as well as transferable skills such as communication, organisation, creativity and problem-solving. Also identify skills you would like to develop.",
+      },
+      {
+        heading: "Explore different career paths",
+        content:
+          "Research roles connected to your interests. Look at the work people do day to day, the qualifications commonly requested, the skills involved and possible entry routes. Speak to people in those fields where possible, and remember that job titles can cover different responsibilities in different organisations.",
+      },
+      {
+        heading: "Try small experiences before making big decisions",
+        content:
+          "Use short courses, student projects, volunteering, job shadowing, internships or personal projects to test your interests. Practical experiences can show you which activities you enjoy and which skills you want to strengthen.",
+      },
+      {
+        heading: "Set a realistic next step and review it",
+        content:
+          "Choose one achievable action, such as researching three roles, completing an introductory course or speaking to someone in a field that interests you. Review what you learn and adjust your direction as your interests and experience develop.",
+      },
+    ],
+    checklist: [
+      "I have identified activities and subjects that interest me.",
+      "I can describe some of my current strengths and skills.",
+      "I have researched career paths connected to my interests.",
+      "I have considered practical ways to explore those paths.",
+      "I have chosen one realistic next step.",
+    ],
+    closing:
+      "Your career direction can develop as you gain experience. You do not need to have every answer today. Stay curious, gather information and let each experience help you make your next decision.",
+  },
 };
 
 type GuideSlug = keyof typeof guides;

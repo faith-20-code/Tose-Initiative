@@ -342,6 +342,9 @@ function OpportunityModal({
 
 function OpportunitiesContent({ isLoggedIn }: { isLoggedIn: boolean }) {
   const searchParams = useSearchParams();
+  // The same opportunities page supports both public and dashboard layouts.
+  // The dashboard sidebar adds ?view=dashboard to request the workspace layout.
+  const dashboardLayout = searchParams.get("view") === "dashboard";
 
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("All opportunities");
@@ -361,6 +364,21 @@ function OpportunitiesContent({ isLoggedIn }: { isLoggedIn: boolean }) {
     );
 
     setCategory(matchingCategory || "All opportunities");
+  }, [searchParams]);
+
+  // Open a specific opportunity when arriving from a dashboard recommendation.
+  useEffect(() => {
+    const requestedOpportunity = searchParams.get("opportunity");
+
+    if (!requestedOpportunity) return;
+
+    const matchingOpportunity = opportunities.find(
+      (item) => item.id === requestedOpportunity
+    );
+
+    if (matchingOpportunity) {
+      setSelectedOpportunity(matchingOpportunity);
+    }
   }, [searchParams]);
 
   const filteredOpportunities = useMemo(() => {
@@ -418,16 +436,22 @@ function OpportunitiesContent({ isLoggedIn }: { isLoggedIn: boolean }) {
     setLocation("All locations");
     setArrangement("All arrangements");
     setSortBy("Recommended for you");
-    window.history.replaceState(null, "", "/opportunities");
+    window.history.replaceState(
+      null,
+      "",
+      dashboardLayout ? "/opportunities?view=dashboard" : "/opportunities"
+    );
   }
 
   function selectCategory(item: string) {
     setCategory(item);
 
-    const url =
-      item === "All opportunities"
-        ? "/opportunities"
-        : `/opportunities?category=${encodeURIComponent(item)}`;
+    const params = new URLSearchParams();
+    if (dashboardLayout) params.set("view", "dashboard");
+    if (item !== "All opportunities") params.set("category", item);
+
+    const query = params.toString();
+    const url = query ? `/opportunities?${query}` : "/opportunities";
 
     window.history.replaceState(null, "", url);
   }
@@ -435,7 +459,7 @@ function OpportunitiesContent({ isLoggedIn }: { isLoggedIn: boolean }) {
   const page = (
     <main className="min-h-screen bg-[#F5F8FB] text-[#153956]">
       {/* Public navigation */}
-      {!isLoggedIn && (
+      {!dashboardLayout && (
       <header className="sticky top-0 z-50 border-b border-[#E0E8EF] bg-white">
         <nav className="mx-auto flex h-[76px] max-w-[1600px] items-center justify-between gap-5 px-5 sm:px-8">
           <Link href="/" className="flex items-center gap-3">
@@ -811,7 +835,7 @@ function OpportunitiesContent({ isLoggedIn }: { isLoggedIn: boolean }) {
       </section>
 
       {/* Membership prompt */}
-      {!isLoggedIn && (
+      {!dashboardLayout && (
       <section className="bg-[#EAF1F6] px-5 py-14 sm:px-8">
         <div className="mx-auto flex max-w-[1200px] flex-col items-center justify-between gap-7 rounded-2xl bg-[#153956] px-7 py-10 text-center text-white sm:px-12 md:flex-row md:text-left">
           <div className="max-w-xl">
@@ -839,7 +863,7 @@ function OpportunitiesContent({ isLoggedIn }: { isLoggedIn: boolean }) {
       )}
 
       {/* Footer */}
-      {!isLoggedIn && (
+      {!dashboardLayout && (
       <footer className="bg-[#0D2B45] text-white">
         <div className="mx-auto flex max-w-[1600px] flex-col justify-between gap-5 px-5 py-8 sm:px-8 md:flex-row md:items-center">
           <div className="flex items-center gap-3">
@@ -884,7 +908,7 @@ function OpportunitiesContent({ isLoggedIn }: { isLoggedIn: boolean }) {
     </main>
   );
 
-  if (isLoggedIn) {
+  if (dashboardLayout) {
     return <DashboardShell title="Opportunities">{page}</DashboardShell>;
   }
 
