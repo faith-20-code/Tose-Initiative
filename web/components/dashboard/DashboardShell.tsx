@@ -12,7 +12,7 @@ type DashboardShellProps = {
 
 const navigation = [
   { label: "Dashboard", icon: "▦", href: "/dashboard" },
-  { label: "Opportunities", icon: "◎", href: "/opportunities" },
+  { label: "Opportunities", icon: "◎", href: "/opportunities?view=dashboard" },
   { label: "My Journey", icon: "⌘", href: "/dashboard/journey" },
   { label: "Career Development", icon: "▤", href: "/dashboard/career" },
   {
@@ -87,7 +87,7 @@ function DashboardShellContent({
       return pathname === "/dashboard";
     }
 
-    if (href === "/opportunities") {
+    if (href === "/opportunities?view=dashboard") {
       return pathname === "/opportunities";
     }
 

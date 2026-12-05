@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
-import { readTonDemoProfile, saveTonDemoProfile } from "@/lib/ton-connect-demo";
 import DashboardShell from "@/components/dashboard/DashboardShell";
 
 type Project = {
@@ -95,6 +94,52 @@ function normaliseProjects(value: unknown): Project[] {
     }));
 }
 
+function profileStorageKey(userId: string) {
+  return `ton-connect-demo-profile-v1:${userId}`;
+}
+
+function readUserProfile(userId: string): Partial<ProfileDetails> | null {
+  if (typeof window === "undefined") return null;
+
+  try {
+    const raw = window.localStorage.getItem(profileStorageKey(userId));
+    if (!raw) return null;
+
+    const value = JSON.parse(raw) as Partial<ProfileDetails>;
+    if (!value || typeof value !== "object") return null;
+
+    return {
+      ...value,
+      fullName: asString(value.fullName),
+      country: asString(value.country),
+      city: asString(value.city),
+      educationLevel: asString(value.educationLevel),
+      institution: asString(value.institution),
+      fieldOfStudy: asString(value.fieldOfStudy),
+      headline: asString(value.headline),
+      about: asString(value.about),
+      interests: asStringArray(value.interests),
+      skills: asStringArray(value.skills),
+      goals: asStringArray(value.goals),
+      projects: normaliseProjects(value.projects),
+      linkedin: asString(value.linkedin),
+      github: asString(value.github),
+      portfolio: asString(value.portfolio),
+      discoverable: value.discoverable === true,
+      visibility: {
+        about: value.visibility?.about !== false,
+        education: value.visibility?.education !== false,
+        skills: value.visibility?.skills !== false,
+        interests: value.visibility?.interests !== false,
+        projects: value.visibility?.projects !== false,
+        socialLinks: value.visibility?.socialLinks === true,
+      },
+    };
+  } catch {
+    return null;
+  }
+}
+
 function Field({
   label,
   value,
@@ -153,6 +198,7 @@ function TagList({ items, tone = "blue" }: { items: string[]; tone?: "blue" | "n
 
 export default function ProfilePage() {
   const [profile, setProfile] = useState<ProfileDetails>(emptyProfile);
+  const [profileUserId, setProfileUserId] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [editing, setEditing] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -177,7 +223,11 @@ export default function ProfilePage() {
         } = await supabase.auth.getUser();
 
         if (error || !user) {
-          if (isMounted) setProfile(readTonDemoProfile() ?? emptyProfile);
+          if (isMounted) {
+            setProfile(emptyProfile);
+            setProfileUserId(null);
+            setErrorMessage("Please sign in to view your personal profile.");
+          }
           return;
         }
 
@@ -186,7 +236,12 @@ export default function ProfilePage() {
         const visibility = onboarding.profileVisibility ?? {};
 
         const nextProfile: ProfileDetails = {
-          fullName: asString(metadata.full_name) || user.email?.split("@")[0] || "",
+          fullName:
+            asString(metadata.full_name) ||
+            asString(metadata.name) ||
+            asString(onboarding.fullName) ||
+            user.email?.split("@")[0] ||
+            "",
           country: asString(onboarding.country),
           city: asString(onboarding.city),
           educationLevel: asString(onboarding.educationLevel),
@@ -212,7 +267,21 @@ export default function ProfilePage() {
           },
         };
 
-        if (isMounted) setProfile(readTonDemoProfile() ?? nextProfile);
+        const savedProfile = readUserProfile(user.id);
+        const mergedProfile: ProfileDetails = {
+          ...nextProfile,
+          ...(savedProfile ?? {}),
+          fullName: savedProfile?.fullName?.trim() || nextProfile.fullName,
+          visibility: {
+            ...nextProfile.visibility,
+            ...(savedProfile?.visibility ?? {}),
+          },
+        };
+
+        if (isMounted) {
+          setProfileUserId(user.id);
+          setProfile(mergedProfile);
+        }
       } catch (error) {
         console.error("Unable to load profile:", error);
         if (isMounted) setErrorMessage("We couldn't load your profile details. Please refresh and try again.");
@@ -286,8 +355,15 @@ export default function ProfilePage() {
     setNotice("");
     setErrorMessage("");
     try {
-      saveTonDemoProfile(profile);
-      setNotice("Your profile changes have been saved on this browser. Your visibility choices now apply to the TON Connect demo.");
+      if (!profileUserId) {
+        throw new Error("No authenticated user is associated with this profile.");
+      }
+
+      window.localStorage.setItem(
+        profileStorageKey(profileUserId),
+        JSON.stringify(profile)
+      );
+      setNotice("Your profile changes have been saved on this browser for your account. Your visibility choices apply to the TON Connect demo.");
       setEditing(false);
     } catch (error) {
       console.error("Unable to save demo profile:", error);
